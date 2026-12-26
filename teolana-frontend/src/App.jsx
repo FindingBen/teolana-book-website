@@ -4,6 +4,43 @@ import './App.css'
 const amazonUrl =
   'https://www.amazon.com/dp/B0GF2D65NZ?lv=shuf&language=es&channelId=500&plpRedirect=mhFallback'
 
+const sampleReviews = [
+  {
+    source: 'goodreads',
+    quote:
+      'Tenía un bloqueo lector y este libro de fantasía me ha venido de perlas. Ha sido muy agradable y ligero de leer. Besos pa mis chavales Terence y Zariel <3',
+    reader: 'Inés',
+  },
+  {
+    source: 'goodreads',
+    quote:
+      `Teolana es un libro que engancha desde el primer momento, tanto por la trama como por cómo está escrito. Los personajes me han resultado bastante entrañables y me ha gustado mucho el papel que tiene cada uno, y cómo se ha ido desarrollando a lo largo de la historia.
+      La lectura se hace muy amena, me ha trasladado a un mundo distinto y me ha enseñado que hay que aprender a seguir nuestros instintos además de arriesgarnos en la vida.
+      Es un libro muy divertido que te ayuda a evadirte de tus problemas e imaginar que estás en un mundo fantástico, lleno de criaturas y magia.`,
+    reader: 'Patri',
+  },
+  {
+    source: 'goodreads',
+    quote:
+      `Me ha gustado tanto que me quedo con ganas de más, ya estoy esperando una segunda parte. Os lo recomiendo`,
+    reader: 'Eva San',
+  },
+  {
+    source: 'goodreads',
+    quote:
+      `Es una historia encantadora que te transportará a un mundo de fantasía repleto de aventuras y personajes a los que se les coge un montón de cariño. Muy recomendable🥰`,
+    reader: 'alba',
+  },
+  {
+    source: 'goodreads',
+    quote:
+      `Esta novela de fantasía cumple todos los requisitos para convertirse en tu próxima lectura que no podrás soltar. Te enganchará desde el principio gracias a una profecía que envuelve la historia hasta el final, y qué decir de los personajes hacia los que elaboras un cariño especial de inmediato. Sus diálogos y ocurrencias te harán reír y reflexionar sobre el amor y las amistades. Rápidamente te sentirás parte del mundo de Teolana con sus detalladas descripciones de lugares mágicos.
+
+Ya estoy esperando con ganas la siguiente entrega.`,
+    reader: 'Veronica',
+  },
+]
+
 function App() {
   return (
     <div className="site-shell">
@@ -19,6 +56,7 @@ function App() {
         </a>
         <nav className="site-nav" aria-label="Navegación principal">
           <a href="#historia">La historia</a>
+          <a href="#opiniones">Opiniones</a>
           <a href="#autora">La autora</a>
           <a className="nav-buy" href={amazonUrl} target="_blank" rel="noreferrer">
             Consigue el libro <span aria-hidden="true">↗</span>
@@ -88,6 +126,37 @@ function App() {
             <div><span>01</span><p>Dos pueblos<br />enfrentados</p></div>
             <div><span>02</span><p>Una aventura<br />inesperada</p></div>
             <div><span>03</span><p>El camino hacia<br />la autenticidad</p></div>
+          </div>
+        </section>
+
+        <section className="reviews-section" id="opiniones" aria-labelledby="reviews-title">
+          <div className="reviews-heading">
+            <div>
+              <p className="eyebrow"><span /> Voces lectoras</p>
+              <h2 id="reviews-title">Una historia,<br /><em>muchas emociones.</em></h2>
+            </div>
+            <div className="reviews-summary" aria-label="Valoración de muestra: cinco de cinco estrellas, cuatro reseñas">
+              <span className="reviews-score">5.0</span>
+              <span className="reviews-stars" aria-hidden="true">★★★★★</span>
+              <span className="reviews-count">5 reseñas</span>
+            </div>
+          </div>
+
+          <p className="reviews-disclaimer">
+            Reseñas de muestra: valoraciones y textos ficticios para previsualizar esta sección.
+          </p>
+
+          <div className="reviews-grid">
+            {sampleReviews.map((review) => (
+              <article className="review-card" key={review.source}>
+                <div className="review-card-top">
+                  <span className="review-source">{review.source}</span>
+                  <span className="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+                </div>
+                <blockquote>“{review.quote}”</blockquote>
+                <p className="review-reader">{review.reader}</p>
+              </article>
+            ))}
           </div>
         </section>
 

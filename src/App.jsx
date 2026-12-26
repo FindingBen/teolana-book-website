@@ -1,5 +1,6 @@
-import cover from './assets/teolana-cover.png'
 import './App.css'
+
+const cover = '/teolana-cover.png'
 
 const amazonUrl =
   'https://www.amazon.com/dp/B0GF2D65NZ?lv=shuf&language=es&channelId=500&plpRedirect=mhFallback'
